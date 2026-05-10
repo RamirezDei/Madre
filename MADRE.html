@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Día de la Madre ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            padding: 40px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: aparecer 1.5s ease;
+            z-index: 2;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 4rem;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .heart {
+            font-size: 6rem;
+            animation: latido 1s infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes latido {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .btn {
+            margin-top: 35px;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            background: #fff;
+            color: #e75480;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #ffe4ec;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            animation: subir linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes subir {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media(max-width:768px) {
+            .title {
+                font-size: 2.8rem;
+            }
+
+            .heart {
+                font-size: 4rem;
+            }
+
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="title">Feliz Día Mamá 💖</h1>
+
+        <p class="subtitle">
+            Gracias por tu amor infinito, tu paciencia y cada sacrificio.
+        </p>
+
+        <div class="heart">❤️</div>
+
+        <div class="message" id="mensaje">
+            Mamá, eres la persona más especial de mi vida. <br>
+            Gracias por estar siempre conmigo en cada momento, <br>
+            por enseñarme a nunca rendirme y por darme tu amor incondicional. <br><br>
+
+            Hoy quiero recordarte lo importante que eres y decirte:
+            <strong>¡Te amo muchísimo!</strong>
+        </div>
+
+        <button class="btn" onclick="mostrarSorpresa()">
+            Presiona aquí 🌸
+        </button>
+
+        <div class="footer">
+            Hecho con mucho amor para el Día de la Madre 💕
+        </div>
+    </div>
+
+    <script>
+        // Corazones flotando
+        function crearCorazon() {
+            const heart = document.createElement("div");
+
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "💖";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = Math.random() * 30 + 20 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(crearCorazon, 300);
+
+        // Botón sorpresa
+        function mostrarSorpresa() {
+            const mensaje = document.getElementById("mensaje");
+
+            mensaje.innerHTML = `
+                🌷 Mamá, tu amor ilumina cada día de mi vida. <br><br>
+                Gracias por ser mi fuerza, mi inspiración y mi hogar. <br><br>
+                Que Dios te bendiga siempre y te regale mucha felicidad. 💕
+            `;
+        }
+    </script>
+
+</body>
+
+</html>
